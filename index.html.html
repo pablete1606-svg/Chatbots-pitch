@@ -1,0 +1,552 @@
+<head><meta charset="UTF-8"></head><p data-pm-slice="1 1 []" style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!DOCTYPE html&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;html lang="es"&gt; &lt;head&gt; &lt;meta charset="UTF-8"&gt; &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt; &lt;title&gt;Pitch Deck: Asistente IA 24/7 (Cálculo de Pérdidas)&lt;/title&gt; &lt;!-- Importar fuentes: Poppins (títulos/números) y Lato (cuerpo) --&gt; &lt;link rel="preconnect" href="https://www.google.com/search?q=https://fonts.googleapis.com"&gt; &lt;link rel="preconnect" href="https://www.google.com/search?q=https://fonts.gstatic.com" crossorigin&gt; &lt;link href="https://www.google.com/search?q=https://fonts.googleapis.com/css2%3Ffamily%3DPoppins:wght%40400%3B700%26family%3DLato:wght%40400%3B700%26display%3Dswap" rel="stylesheet"&gt; &lt;!-- Importar Font Awesome para iconos --&gt; &lt;link rel="stylesheet" href="https://www.google.com/search?q=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"&gt; &lt;style&gt; /* 1. CONFIGURACIÓN GENERAL */ * { box-sizing: border-box; }</p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><code>    body {
+        background-color: #e2e8f0;
+        display: grid;
+        gap: 20px;
+        grid-template-columns: 1fr;
+        margin: 0;
+        min-height: 100vh;
+        padding: 20px 0;
+        place-items: center;
+    }
+
+    .slide-container {
+        align-items: center;
+        background-color: #111827;
+        border-radius: 12px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        display: flex;
+        flex-direction: column;
+        height: 720px;
+        justify-content: center;
+        overflow: hidden;
+        padding: 60px;
+        position: relative;
+        width: 1280px;
+        font-family: 'Lato', sans-serif;
+    }
+
+    .slide-container&gt;* {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* 2. TIPOGRAFÍA Y TÍTULOS */
+    .slide-container h1, .slide-container h2, .slide-container h3 {
+        color: #F9FAFB;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+    }
+
+    .slide-container h1 {
+        font-size: 70px;
+    }
+
+    .slide-container .slide-title {
+        font-size: 40px;
+        font-weight: 700;
+        margin-bottom: 40px;
+        text-align: left;
+        width: 100%;
+        color: #E5E7EB;
+    }
+
+    .slide-container h3 {
+        font-size: 32px;
+        margin-bottom: 15px;
+    }
+
+    .slide-container p, .slide-container li, .slide-container .subtitle {
+        color: #E5E7EB;
+        font-family: 'Lato', sans-serif;
+        font-size: 20px;
+        line-height: 1.5;
+    }
+
+    .content-area {
+        align-items: center;
+        display: flex;
+        flex-grow: 1;
+        justify-content: center;
+        width: 100%;
+    }
+
+    /* 3. DISEÑOS BASE */
+    .two-column {
+        align-items: center;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 50px;
+        width: 100%;
+    }
+
+    .image-wrapper {
+        border-radius: 12px;
+        height: 450px;
+        overflow: hidden;
+        width: 100%;
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .image-wrapper img {
+        height: 100%;
+        object-fit: contain;
+        width: 100%;
+    }
+
+    .bar {
+        align-items: center;
+        display: flex;
+        gap: 20px;
+        margin-bottom: 15px;
+    }
+
+    .bar .label {
+        color: #E5E7EB;
+        flex: 0 0 420px;
+        font-weight: 700;
+        text-align: right;
+        font-size: 20px;
+    }
+
+    .bar .bar-inner {
+        background-color: #374151;
+        border-radius: 8px;
+        flex-grow: 1;
+        height: 45px;
+    }
+
+    .bar .bar-fill {
+        align-items: center;
+        border-radius: 8px;
+        color: #111827;
+        display: flex;
+        font-size: 18px;
+        font-weight: 700;
+        height: 100%;
+        justify-content: flex-end;
+        padding-right: 15px;
+        transition: width 1s ease-out;
+    }
+    
+    .tiled-content {
+        align-items: stretch;
+        display: flex;
+        gap: 40px;
+        justify-content: center;
+        width: 100%;
+    }
+
+    .tile {
+        align-items: center;
+        background-color: #1F2937;
+        border-radius: 12px;
+        border: 2px solid #374151; /* Borde base para alinear */
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: flex-start;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .tile .icon {
+        font-size: 48px;
+        margin-bottom: 20px;
+        color: #22C55E;
+    }
+    
+    /* 4. ESTILOS CALCULADORA (SLIDE 3) */
+    #slide3 {
+        background-color: #F3F4F6;
+    }
+    
+    #slide3 .slide-title {
+        color: #1E293B;
+    }
+    
+    .calculator-wrapper {
+        background-color: #FFFFFF;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 40px;
+        padding: 40px;
+        width: 100%;
+        max-width: 1000px;
+        min-height: 400px;
+        align-items: flex-start;
+    }
+    
+    .calculator-inputs, .calculator-output {
+        flex: 1;
+        padding: 20px;
+        border-radius: 8px;
+    }
+    
+    .calculator-inputs {
+        background-color: #F9FAFB;
+        border: 1px solid #E5E7EB;
+    }
+    
+    .input-group {
+        margin-bottom: 25px;
+    }
+    
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: 700;
+        color: #1E293B;
+        font-size: 16px;
+    }
+
+    .input-group select, .input-group input[type="number"] {
+        width: 100%;
+        padding: 12px;
+        border-radius: 6px;
+        border: 1px solid #D1D5DB;
+        font-size: 18px;
+        color: #1E293B;
+        background-color: #FFFFFF;
+        font-family: 'Lato', sans-serif;
+    }
+    
+    .btn-calculate {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 8px;
+        background-color: #10B981;
+        color: #FFFFFF;
+        font-size: 18px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background-color 0.3s;
+    }
+    
+    .btn-calculate:hover {
+        background-color: #059669;
+    }
+
+    /* Output Section */
+    .calculator-output {
+        background-color: #E0F2F1;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        transition: opacity 0.5s;
+    }
+    
+    .calculator-output.hidden {
+        opacity: 0;
+        visibility: hidden;
+    }
+
+    .main-result-label {
+        color: #1E293B;
+        font-size: 24px;
+        margin-bottom: 10px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .main-result-value {
+        color: #DC2626;
+        font-size: 70px;
+        font-weight: 700;
+        margin-bottom: 30px;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .secondary-metrics {
+        display: flex;
+        justify-content: space-around;
+        text-align: center;
+    }
+    
+    .metric-box {
+        background-color: #FFFFFF;
+        padding: 15px;
+        border-radius: 8px;
+        width: 48%;
+        border: 1px solid #D1D5DB;
+    }
+    
+    .metric-value {
+        font-size: 36px;
+        font-weight: 700;
+        color: #1E293B;
+        margin-bottom: 5px;
+    }
+    
+    .metric-label {
+        font-size: 16px;
+        color: #6B7280;
+    }
+    
+    .authority-citation {
+        margin-top: 20px;
+        font-size: 14px;
+        color: #4B5563;
+        font-style: italic;
+    }
+
+    /* 5. CORRECCIÓN ALINEACIÓN LISTAS (SLIDE 7) */
+    .tile ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+        width: 100%;
+    }
+    
+    .tile li {
+        font-size: 18px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: flex-start;
+        padding-left: 0;
+    }
+    
+    .tile li i {
+        flex-shrink: 0;
+        margin-right: 10px;
+        margin-top: 2px;
+        color: #22C55E;
+    }
+    
+    /* MODIFICACIÓN 1: Borde verde para plan recomendado */
+    .tile.highlighted {
+        border: 2px solid #22C55E; /* Borde verde fino */
+    }
+
+    /* 6. MODIFICACIÓN 2: ESTILOS CTA PROFESIONAL (SLIDE 9) */
+    #slide9 {
+        background-color: #111827; /* Fondo oscuro principal */
+    }
+    
+    #slide9 h2 {
+        color: #22C55E; /* Título verde CTA */
+        font-size: 70px;
+        line-height: 1.2;
+    }
+    
+    #slide9 p {
+        color: #E5E7EB; /* Texto gris claro */
+        font-size: 24px;
+        font-weight: 400;
+        max-width: 800px;
+        margin: 0 auto 40px;
+        text-align: center;
+    }
+    
+    #slide9 .qa-layout {
+        width: 100%;
+        text-align: center;
+    }
+    
+    #slide9 .cta-form {
+        width: 60%;
+        margin: 40px auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px; /* Espacio entre inputs */
+    }
+    
+    #slide9 .cta-form input[type="text"] {
+        background-color: #1F2937; /* Fondo de input oscuro */
+        color: #FFFFFF;
+        border: 1px solid #4B5563;
+        padding: 20px;
+        border-radius: 8px;
+        font-size: 18px;
+        font-family: 'Lato', sans-serif;
+    }
+    
+    #slide9 .cta-form input[type="text"]::placeholder {
+        color: #9CA3AF; /* Placeholder gris */
+    }
+
+    #slide9 .cta-form input[type="text"]:focus {
+        outline: none;
+        border-color: #22C55E; /* Borde verde al enfocar */
+        box-shadow: 0 0 10px rgba(34, 197, 94, 0.3);
+    }
+    
+    #slide9 .cta-form button {
+        background-color: #22C55E; /* Botón verde CTA */
+        color: #111827; /* Texto oscuro para alto contraste */
+        padding: 20px;
+        font-size: 22px;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: background-color 0.3s;
+    }
+    
+    #slide9 .cta-form button:hover {
+        background-color: #16A34A; /* Verde más oscuro al pasar el ratón */
+    }
+
+&lt;/style&gt;
+</code></pre><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;/head&gt; &lt;body&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 1: Impacto --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide1" style="background: linear-gradient(135deg, #ef4444, #b91c1c); align-items: center;"&gt; &lt;div class="content-area"&gt; &lt;div class="two-column"&gt; &lt;div style="text-align: left;"&gt; &lt;i class="fa-solid fa-bell-on" style="font-size: 48px; color: #FFFFFF; margin-bottom: 20px;"&gt;&lt;/i&gt; &lt;h1 style="color: #FFFFFF; font-size: 64px; text-align: left; line-height: 1.2;"&gt;El Silencio</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"></p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">te Cuesta Dinero&lt;/h1&gt; &lt;p class="subtitle" style="color: #FFFFFF; text-align: left; margin: 20px 0 0 0; font-size: 24px; max-width: 500px;"&gt; "El 45% de las consultas ocurren fuera de horario de oficina." &lt;/p&gt; &lt;p class="subtitle" style="color: #FFFFFF; text-align: left; margin: 10px 0 0 0; font-size: 24px; max-width: 500px; font-weight: 700;"&gt; "Si no respondes, se van con otro." &lt;/p&gt; &lt;/div&gt; &lt;div&gt; &lt;div class="image-wrapper" style="height: 500px; background-color: rgba(0,0,0,0.2); border: 2px solid #FFF;"&gt; &lt;img src="[se quitó una URL no válida]" alt="Mockup de WhatsApp con mensajes sin responder a las 23:14"&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 2: Problema --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide2"&gt; &lt;h2 class="slide-title"&gt;Pérdidas Invisibles que Suman&lt;/h2&gt; &lt;div class="content-area" style="flex-direction: column; justify-content: center;"&gt; &lt;div class="chart-container" style="width: 80%;"&gt; &lt;!-- Barra 1: Lead Loss Rate (68%) --&gt; &lt;div class="bar"&gt; &lt;div class="label"&gt;Leads perdidos por respuesta tardía (&gt;24h)&lt;/div&gt; &lt;div class="bar-inner"&gt;&lt;div class="bar-fill" style="width: 68%; background-color: #DC2626;"&gt;68%&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;!-- Barra 2: Costo de Soporte --&gt; &lt;div class="bar"&gt; &lt;div class="label"&gt;Aumento en costo de Soporte Humano vs. Automatizado&lt;/div&gt; &lt;div class="bar-inner"&gt;&lt;div class="bar-fill" style="width: 80%; background-color: #DC2626;"&gt;5-7x Más&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;!-- Barra 3: Consultas fuera de horario --&gt; &lt;div class="bar"&gt; &lt;div class="label"&gt;Consultas que ocurren fuera de horario laboral&lt;/div&gt; &lt;div class="bar-inner"&gt;&lt;div class="bar-fill" style="width: 45%; background-color: #F87171;"&gt;45%&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;!-- Barra 4: No-shows (mantener un dato de no-show para contexto) --&gt; &lt;div class="bar"&gt; &lt;div class="label"&gt;Reservas no confirmadas que se convierten en no-shows&lt;/div&gt; &lt;div class="bar-inner"&gt;&lt;div class="bar-fill" style="width: 32%; background-color: #F87171;"&gt;32%&lt;/div&gt;&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;p class="chart-summary" style="margin-top: 30px;"&gt; &lt;i class="fa-solid fa-graduation-cap" style="color: #9CA3AF; margin-right: 10px;"&gt;&lt;/i&gt; *Fuente: Harvard Business Review / Leads Data Institute &lt;/p&gt; &lt;/div&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 3: Calculadora de Pérdidas Interactiva --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide3"&gt; &lt;h2 class="slide-title" style="color: #10B981;"&gt;Calculadora de Pérdidas Ocultas&lt;/h2&gt; &lt;div class="content-area"&gt; &lt;div class="calculator-wrapper"&gt; &lt;!-- INPUTS (Lado Izquierdo) --&gt; &lt;div class="calculator-inputs"&gt; &lt;p style="color: #1E293B; margin-top: 0; font-weight: 700;"&gt;1. Analiza tu industria&lt;/p&gt;</p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><code>            &lt;div class="input-group"&gt;
+                &lt;label for="industry"&gt;Tu Industria (Para anclaje conservador)&lt;/label&gt;
+                &lt;select id="industry" onchange="updatePlaceholders()"&gt;
+                    &lt;option value="0"&gt;Selecciona...&lt;/option&gt;
+                    &lt;option value="1"&gt;Coach/Consultor (Alto Valor)&lt;/option&gt;
+                    &lt;option value="2"&gt;Clínica/Spa/Estética (Mediano Valor)&lt;/option&gt;
+                    &lt;option value="3"&gt;Gimnasio/Servicios Locales (Bajo Valor)&lt;/option&gt;
+                &lt;/select&gt;
+            &lt;/div&gt;
+            
+            &lt;p style="color: #1E293B; margin-top: 30px; font-weight: 700;"&gt;2. Estima tus datos&lt;/p&gt;
+
+            &lt;div class="input-group"&gt;
+                &lt;label for="monthly_leads"&gt;Leads Mensuales Recibidos (Aprox.)&lt;/label&gt;
+                &lt;input type="number" id="monthly_leads" placeholder="Ej: 50" min="10"&gt;
+            &lt;/div&gt;
+
+            &lt;div class="input-group"&gt;
+                &lt;label for="avg_sale_value"&gt;Valor Promedio de una Venta/Cliente (€)&lt;/label&gt;
+                &lt;input type="number" id="avg_sale_value" placeholder="Ej: 200" min="10"&gt;
+            &lt;/div&gt;
+
+            &lt;button class="btn-calculate" onclick="calculateLoss()"&gt;
+                &lt;i class="fa-solid fa-magnifying-glass-chart"&gt;&lt;/i&gt; Descubrir Mi Pérdida Oculta
+            &lt;/button&gt;
+            
+            &lt;div class="authority-citation"&gt;
+                *Basado en tasas de pérdida post-24h (Salesforce) y volumen fuera de horario (45%).
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;!-- OUTPUT (Lado Derecho) --&gt;
+        &lt;div class="calculator-output hidden" id="output_section"&gt;
+            &lt;div class="main-result-label"&gt;Tu Pérdida Potencial Anual es de&lt;/div&gt;
+            &lt;div class="main-result-value" id="annual_loss"&gt;€0&lt;/div&gt;
+            &lt;div class="secondary-metrics"&gt;
+                &lt;div class="metric-box"&gt;
+                    &lt;div class="metric-value" id="monthly_lost_clients"&gt;0&lt;/div&gt;
+                    &lt;div class="metric-label"&gt;Clientes Perdidos/Mes&lt;/div&gt;
+                &lt;/div&gt;
+                &lt;div class="metric-box"&gt;
+                    &lt;div class="metric-value" id="vs_solution"&gt;vs €5.988&lt;/div&gt;
+                    &lt;div class="metric-label"&gt;Costo Solución Pro/Año (Contraste)&lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+            
+            &lt;!-- Botón funcional de scroll --&gt;
+            &lt;button class="btn-calculate" style="margin-top: 30px; background-color: #22C55E;" onclick="showSolution()"&gt;
+                &lt;i class="fa-solid fa-arrow-right-long"&gt;&lt;/i&gt; ¡Ahora, la Solución!
+            &lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 4: Solución --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide4" style="background-color: #F0FFF4; justify-content: flex-start;"&gt; &lt;h2 class="slide-title" style="color: #1E293B;"&gt;Tu Asistente 24/7 que Nunca Duerme&lt;/h2&gt; &lt;div class="content-area"&gt; &lt;div class="two-column"&gt; &lt;div&gt; &lt;i class="fa-solid fa-robot" style="font-size: 48px; color: #22C55E; margin-bottom: 20px;"&gt;&lt;/i&gt; &lt;h3 style="color: #1E293B; font-size: 36px;"&gt;Chatbots que convierten, responden y confirman…&lt;/h3&gt; &lt;p style="color: #374151; font-size: 28px; font-weight: 700;"&gt;incluso mientras descubres tus pérdidas.&lt;/p&gt; &lt;/div&gt; &lt;div&gt; &lt;div class="image-wrapper" style="height: 500px; background-color: #FFF; border: 1px solid #E5E7EB;"&gt; &lt;img src="[se quitó una URL no válida]" alt="Mockup de chat automático en WhatsApp e Instagram"&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 5: Mecánica --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide5"&gt; &lt;h2 class="slide-title"&gt;Cómo Funciona en 3 Pasos&lt;/h2&gt; &lt;div class="content-area" style="flex-direction: column;"&gt; &lt;div class="timeline-layout" style="width: 80%;"&gt; &lt;div class="timeline-line" style="background-color: #22C55E;"&gt;&lt;/div&gt; &lt;!-- Paso 1 --&gt; &lt;div class="timeline-item"&gt; &lt;div class="content-wrapper"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-paper-plane"&gt;&lt;/i&gt;&lt;/div&gt; &lt;h3&gt;1. Cliente Escribe&lt;/h3&gt; &lt;p&gt;Inicia contacto por WhatsApp, IG, etc.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;!-- Paso 2 --&gt; &lt;div class="timeline-item"&gt; &lt;div class="content-wrapper"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-robot"&gt;&lt;/i&gt;&lt;/div&gt; &lt;h3&gt;2. Bot Responde y Agenda&lt;/h3&gt; &lt;p&gt;Filtra, resuelve dudas y cierra la reserva.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;!-- Paso 3 --&gt; &lt;div class="timeline-item"&gt; &lt;div class="content-wrapper"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-bell"&gt;&lt;/i&gt;&lt;/div&gt; &lt;h3&gt;3. Confirma y Recuerda&lt;/h3&gt; &lt;p&gt;Envía confirmación y recordatorios.&lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;p class="chart-summary" style="margin-top: 60px; max-width: 80%; color: #F9FAFB;"&gt; "Automatizamos preguntas frecuentes, disponibilidad, pagos y recordatorios… sin cambiar tu sistema actual." &lt;/p&gt; &lt;/div&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 6: Resultados --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide6"&gt; &lt;h2 class="slide-title"&gt;Datos que Importan &lt;span style="font-size: 18px; color: #22C55E; margin-left: 10px; font-weight: 400; background: #27272A; padding: 5px 10px; border-radius: 5px;"&gt; &lt;i class="fa-solid fa-check"&gt;&lt;/i&gt; Resultados Comprobados &lt;/span&gt; &lt;/h2&gt; &lt;div class="content-area"&gt; &lt;div class="tiled-content"&gt; &lt;!-- Tarjeta 1 --&gt; &lt;div class="tile"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-chart-line"&gt;&lt;/i&gt;&lt;/div&gt; &lt;div class="number-highlight" style="font-size: 60px; color: #22C55E;"&gt;+54%&lt;/div&gt; &lt;h3&gt;Más Reservas Cerradas&lt;/h3&gt; &lt;/div&gt; &lt;!-- Tarjeta 2 --&gt; &lt;div class="tile"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-calendar-check"&gt;&lt;/i&gt;&lt;/div&gt; &lt;div class="number-highlight" style="font-size: 60px; color: #22C55E;"&gt;-41%&lt;/div&gt; &lt;h3&gt;Menos No-Shows&lt;/h3&gt; &lt;/div&gt; &lt;!-- Tarjeta 3 --&gt; &lt;div class="tile"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-user-plus"&gt;&lt;/i&gt;&lt;/div&gt; &lt;div class="number-highlight" style="font-size: 60px; color: #22C55E;"&gt;3.1×&lt;/div&gt; &lt;h3&gt;Retención Clientes Nuevos&lt;/h3&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;p class="chart-summary" style="position: absolute; bottom: 60px;"&gt; "Resultados basados en implementaciones reales en negocios locales." &lt;/p&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 7: Oferta (Precios) --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide7"&gt; &lt;h2 class="slide-title"&gt;Tres Planes, Una Solución&lt;/h2&gt; &lt;div class="content-area"&gt; &lt;div class="tiled-content"&gt; &lt;!-- Plan 1: Starter --&gt; &lt;div class="tile"&gt; &lt;h3&gt;Starter&lt;/h3&gt; &lt;h3 class="plan-price" style="font-size: 48px; color: #22C55E;"&gt;149€&lt;/h3&gt; &lt;!-- Listas alineadas --&gt; &lt;ul&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Chatbot Básico&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;1 Plataforma (ej. WhatsApp)&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Configuración 48h&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Sin permanencia&lt;/li&gt; &lt;/ul&gt; &lt;/div&gt; &lt;!-- Plan 2: Growth (Destacado) --&gt; &lt;!-- Borde verde por clase .highlighted --&gt; &lt;div class="tile highlighted"&gt; &lt;h3&gt;Growth&lt;/h3&gt; &lt;h3 class="plan-price" style="font-size: 48px; color: #22C55E;"&gt;299€&lt;/h3&gt; &lt;!-- Listas alineadas --&gt; &lt;ul&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Chatbot Avanzado&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;2 Plataformas&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Integración Pagos&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Configuración 48h&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Sin permanencia&lt;/li&gt; &lt;/ul&gt; &lt;/div&gt; &lt;!-- Plan 3: Pro --&gt; &lt;div class="tile"&gt; &lt;h3&gt;Pro&lt;/h3&gt; &lt;h3 class="plan-price" style="font-size: 48px; color: #22C55E;"&gt;499€&lt;/h3&gt; &lt;!-- Listas alineadas --&gt; &lt;ul&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;IA Personalizada&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Todas las Plataformas&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Soporte Prioritario&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Configuración 48h&lt;/li&gt; &lt;li&gt;&lt;i class="fa-solid fa-circle-check"&gt;&lt;/i&gt;Sin permanencia&lt;/li&gt; &lt;/ul&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 8: Garantía --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide8"&gt; &lt;h2 class="slide-title"&gt;Cero Riesgo para Ti&lt;/h2&gt; &lt;div class="content-area"&gt; &lt;div class="quote-layout" style="text-align: center; width: 80%;"&gt; &lt;div class="icon"&gt;&lt;i class="fa-solid fa-shield-halved"&gt;&lt;/i&gt;&lt;/div&gt; &lt;blockquote style="color: #F9FAFB; font-size: 48px;"&gt;"Si en 30 días no ves aumento en reservas, te devolvemos el 100%."&lt;/blockquote&gt; &lt;cite style="color: #E5E7EB; font-size: 22px;"&gt;Garantía de Satisfacción 30 Días&lt;/cite&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;!-- Slide 9: CTA (Rediseñado profesional) --&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;div class="slide-container" id="slide9"&gt; &lt;div class="qa-layout"&gt; &lt;h2&gt;Activa tu Asistente Ahora&lt;/h2&gt; &lt;p&gt;"Agenda un demo de 15 min y te lo mostramos funcionando con TU negocio."&lt;/p&gt;</p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><code>    &lt;div class="cta-form"&gt;
+        &lt;input type="text" placeholder="Tu Nombre"&gt;
+        &lt;input type="text" placeholder="Nombre de tu Negocio"&gt;
+        &lt;input type="text" placeholder="Tu Número de WhatsApp"&gt;
+        &lt;button&gt;Quiero Activarlo Ahora&lt;/button&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+</code></pre><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;/div&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;script&gt; // Variables de anclaje const INDUSTRY_DATA = { // [Avg Conversion Rate from Missed Lead (CML), Conservative Loss Multiplier (CLM)] "1": { name: "Coach/Consultor", CML: 0.20, CLM: 0.25 }, "2": { name: "Clínica/Spa", CML: 0.15, CLM: 0.20 }, "3": { name: "Servicios Locales", CML: 0.10, CLM: 0.15 } };</p><pre style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;"><code>const OUT_OF_HOURS_QUERY_RATE = 0.45;
+const PRO_SOLUTION_COST_ANNUAL = 499 * 12; // 5988€
+
+/**
+ * Inicializa el texto de contraste con el costo anual del Plan Pro.
+ */
+document.getElementById(&amp;#39;vs_solution&amp;#39;).textContent = `vs €${new Intl.NumberFormat(&amp;#39;es-ES&amp;#39;, { 
+    minimumFractionDigits: 0 
+}).format(PRO_SOLUTION_COST_ANNUAL)}`;
+
+
+/**
+ * Actualiza los placeholders de los campos de entrada según la industria seleccionada
+ */
+function updatePlaceholders() {
+    const industry = document.getElementById(&amp;#39;industry&amp;#39;).value;
+    let leadPlaceholder = &amp;#39;Ej: 50&amp;#39;;
+    let valuePlaceholder = &amp;#39;Ej: 200&amp;#39;;
+
+    switch(industry) {
+        case &amp;#39;1&amp;#39;:
+            leadPlaceholder = &amp;#39;Ej: 30 leads (conservador)&amp;#39;;
+            valuePlaceholder = &amp;#39;Ej: 800€&amp;#39;;
+            break;
+        case &amp;#39;2&amp;#39;:
+            leadPlaceholder = &amp;#39;Ej: 75 leads&amp;#39;;
+            valuePlaceholder = &amp;#39;Ej: 150€&amp;#39;;
+            break;
+        case &amp;#39;3&amp;#39;:
+            leadPlaceholder = &amp;#39;Ej: 120 leads&amp;#39;;
+            valuePlaceholder = &amp;#39;Ej: 50€&amp;#39;;
+            break;
+    }
+
+    document.getElementById(&amp;#39;monthly_leads&amp;#39;).placeholder = leadPlaceholder;
+    document.getElementById(&amp;#39;avg_sale_value&amp;#39;).placeholder = valuePlaceholder;
+}
+
+/**
+ * Calcula la pérdida anual y actualiza la salida.
+ */
+function calculateLoss() {
+    const industryKey = document.getElementById(&amp;#39;industry&amp;#39;).value;
+    const monthlyLeads = parseFloat(document.getElementById(&amp;#39;monthly_leads&amp;#39;).value) || 0;
+    const avgSaleValue = parseFloat(document.getElementById(&amp;#39;avg_sale_value&amp;#39;).value) || 0;
+    const outputSection = document.getElementById(&amp;#39;output_section&amp;#39;);
+
+    if (industryKey === &amp;quot;0&amp;quot; || monthlyLeads &amp;lt;= 0 || avgSaleValue &amp;lt;= 0) {
+        alert(&amp;#39;Por favor, selecciona una industria e ingresa valores válidos en todos los campos.&amp;#39;);
+        return;
+    }
+
+    const data = INDUSTRY_DATA[industryKey];
+
+    // 1. Leads que consultan fuera de horario
+    const leadsOutOfHours = monthlyLeads * OUT_OF_HOURS_QUERY_RATE;
+
+    // 2. Pérdida Conservadora de Leads
+    const lostClientsPerMonth = leadsOutOfHours * data.CLM;
+
+    // 3. Pérdida Monetaria Anual
+    const monthlyLoss = lostClientsPerMonth * avgSaleValue;
+    const annualLoss = monthlyLoss * 12;
+    
+    // Formato para mostrar
+    const formattedAnnualLoss = new Intl.NumberFormat(&amp;#39;es-ES&amp;#39;, { 
+        style: &amp;#39;currency&amp;#39;, 
+        currency: &amp;#39;EUR&amp;#39;, 
+        minimumFractionDigits: 0 
+    }).format(annualLoss);
+    
+    const formattedLostClients = new Intl.NumberFormat(&amp;#39;es-ES&amp;#39;, { 
+        minimumFractionDigits: 0 
+    }).format(Math.round(lostClientsPerMonth));
+
+    // Actualizar UI
+    document.getElementById(&amp;#39;annual_loss&amp;#39;).textContent = formattedAnnualLoss;
+    document.getElementById(&amp;#39;monthly_lost_clients&amp;#39;).textContent = formattedLostClients;
+    
+    // Transición de resultado
+    outputSection.classList.remove(&amp;#39;hidden&amp;#39;);
+}
+
+/**
+ * Permite el scroll suave a la diapositiva de Solución (Slide 4).
+ */
+function showSolution() {
+    const target = document.getElementById(&amp;#39;slide4&amp;#39;);
+    if (target) {
+        target.scrollIntoView({ behavior: &amp;#39;smooth&amp;#39;, block: &amp;#39;start&amp;#39; });
+    }
+}
+
+// Inicializar placeholders al cargar
+window.onload = updatePlaceholders;
+</code></pre><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;/script&gt;</p><p style="caret-color: rgb(0, 0, 0); color: rgb(0, 0, 0); font-style: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: auto; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: auto; word-spacing: 0px; -webkit-tap-highlight-color: rgba(26, 26, 26, 0.3); -webkit-text-size-adjust: auto; -webkit-text-stroke-width: 0px; text-decoration: none;">&lt;/body&gt; &lt;/html&gt;</p>
